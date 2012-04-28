@@ -16,6 +16,19 @@ Chunks and World folders in Minecraft, the main use case for the NBT
 format.
 
 
+   `abc.MutableSequence <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
+
+   ` ``abc.MutableSequence`` <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
+
+   ```abc.MutableSequence`` <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
+
+   ` _abc.MutableSequence <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
+
+   `_abc.MutableSequence <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
+
+   ```_abc.MutableSequence <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableSequence>```_
+
+
 ``nbt`` Package
 ===============
 
