@@ -17,11 +17,11 @@ format.
 
 
 "nbt" Package
-*************
+=============
 
 
 Modules
-=======
+-------
 
 * "nbt.nbt" Module
 * "nbt.chunk" Module
@@ -29,7 +29,7 @@ Modules
 * "nbt.world" Module
 
 Constants
-=========
+---------
 
 nbt.VERSION = (1, 3)
 
@@ -38,7 +38,7 @@ nbt.VERSION = (1, 3)
 
 
 Functions
-=========
+---------
 
 nbt._get_version()
 
@@ -46,14 +46,14 @@ nbt._get_version()
 
 
 Auxiliary Documentation
-***********************
+=======================
 
 * Examples
 * Named Binary Tag specification
 * Unit tests
 
 Indices and tables
-******************
+==================
 
 * *Index*
 
