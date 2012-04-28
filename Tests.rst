@@ -86,7 +86,7 @@ downloadsample.cleanup_temp_world(tmpfolder)
 ``nbttests`` unit test
 ======================
 
-Unit tests for `*nbt.nbt Module* <Nbt#module-nbt-nbt>`_
+Unit tests for *nbt.nbt Module*
 
 class class nbttests.BugfixTest(methodName='runTest')
 
@@ -97,8 +97,7 @@ class class nbttests.BugfixTest(methodName='runTest')
    testEmptyFiles()
 
       Opening an empty file causes an uncaught exception.
-      `https://github.com/twoolie/NBT/issues/issue/4
-      <https://github.com/twoolie/NBT/issues/issue/4>`_
+      https://github.com/twoolie/NBT/issues/issue/4
 
    testProperlyClosed()
 
@@ -147,7 +146,7 @@ class class nbttests.EmptyStringTest(methodName='runTest')
 ``chunktests`` unit test
 ========================
 
-Unit tests for `*nbt.chunk Module* <Chunk#module-nbt-chunk>`_
+Unit tests for *nbt.chunk Module*
 
 *No tests available (yet)*
 
@@ -155,7 +154,7 @@ Unit tests for `*nbt.chunk Module* <Chunk#module-nbt-chunk>`_
 ``regiontests`` unit test
 =========================
 
-Unit tests for `*nbt.region Module* <Region#module-nbt-region>`_
+Unit tests for *nbt.region Module*
 
 *No tests available (yet)*
 
@@ -163,6 +162,6 @@ Unit tests for `*nbt.region Module* <Region#module-nbt-region>`_
 ``worldtests`` unit test
 ========================
 
-Unit tests for `*nbt.world Module* <World#module-nbt-world>`_
+Unit tests for *nbt.world Module*
 
 *No tests available (yet)*

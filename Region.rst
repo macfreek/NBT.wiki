@@ -6,13 +6,13 @@
 
 Handle a region file, containing 32x32 chunks For more info of the
 region file format look:
-`http://www.minecraftwiki.net/wiki/Beta_Level_Format
-<http://www.minecraftwiki.net/wiki/Beta_Level_Format>`_
+http://www.minecraftwiki.net/wiki/Beta_Level_Format
 
 exception exception nbt.region.RegionHeaderError(msg)
 
-   Bases: ```exceptions.Exception`` <http://docs.python.org/3.2/librar
-   y/exceptions.html#exceptions.Exception>`_
+   Bases:
+
+   ```exceptions.Exception`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
    Error in the header of the region file for a given chunk.
 
@@ -20,8 +20,9 @@ exception exception nbt.region.RegionHeaderError(msg)
 
 exception exception nbt.region.ChunkHeaderError(msg)
 
-   Bases: ```exceptions.Exception`` <http://docs.python.org/3.2/librar
-   y/exceptions.html#exceptions.Exception>`_
+   Bases:
+
+   ```exceptions.Exception`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
    Error in the header of a chunk.
 
@@ -29,8 +30,9 @@ exception exception nbt.region.ChunkHeaderError(msg)
 
 exception exception nbt.region.ChunkDataError(msg)
 
-   Bases: ```exceptions.Exception`` <http://docs.python.org/3.2/librar
-   y/exceptions.html#exceptions.Exception>`_
+   Bases:
+
+   ```exceptions.Exception`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
    Error in the data of a chunk, included the bytes of length and byte
    version.

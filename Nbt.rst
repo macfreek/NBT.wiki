@@ -8,8 +8,9 @@ Handle the NBT (Named Binary Tag) data format
 
 exception exception nbt.nbt.MalformedFileError
 
-   Bases: ```exceptions.Exception`` <http://docs.python.org/3.2/librar
-   y/exceptions.html#exceptions.Exception>`_
+   Bases:
+
+   ```exceptions.Exception`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
    Exception raised on parse error.
 
@@ -118,8 +119,9 @@ class class nbt.nbt.TAG_Double(value=None, name=None, buffer=None)
 
 class class nbt.nbt.TAG_Byte_Array(name=None, buffer=None)
 
-   Bases: ``nbt.nbt.TAG``, ```_abcoll.MutableSequence`` <http://docs.p
-   ython.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
+   Bases: ``nbt.nbt.TAG``,
+
+   ```_abcoll.MutableSequence`` <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
 
    TAG_Byte_Array, comparable to a collections.UserList with an
    intrinsic name whose values must be bytes
@@ -150,8 +152,9 @@ class class nbt.nbt.TAG_Byte_Array(name=None, buffer=None)
 
 class class nbt.nbt.TAG_Int_Array(name=None, buffer=None)
 
-   Bases: ``nbt.nbt.TAG``, ```_abcoll.MutableSequence`` <http://docs.p
-   ython.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
+   Bases: ``nbt.nbt.TAG``,
+
+   ```_abcoll.MutableSequence`` <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
 
    TAG_Int_Array, comparable to a collections.UserList with an
    intrinsic name whose values must be integers
@@ -182,8 +185,9 @@ class class nbt.nbt.TAG_Int_Array(name=None, buffer=None)
 
 class class nbt.nbt.TAG_String(value=None, name=None, buffer=None)
 
-   Bases: ``nbt.nbt.TAG``, ```_abcoll.Sequence`` <http://docs.python.o
-   rg/3.2/library/collections.html#_abcoll.Sequence>`_
+   Bases: ``nbt.nbt.TAG``,
+
+   ```_abcoll.Sequence`` <http://docs.python.org/3.2/library/collections.html#_abcoll.Sequence>`_
 
    TAG_String, comparable to a collections.UserString with an
    intrinsic name
@@ -204,8 +208,9 @@ class class nbt.nbt.TAG_String(value=None, name=None, buffer=None)
 
 class class nbt.nbt.TAG_List(type=None, value=None, name=None, buffer=None)
 
-   Bases: ``nbt.nbt.TAG``, ```_abcoll.MutableSequence`` <http://docs.p
-   ython.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
+   Bases: ``nbt.nbt.TAG``,
+
+   ```_abcoll.MutableSequence`` <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
 
    TAG_List, comparable to a collections.UserList with an intrinsic
    name
@@ -240,8 +245,9 @@ class class nbt.nbt.TAG_List(type=None, value=None, name=None, buffer=None)
 
 class class nbt.nbt.TAG_Compound(buffer=None)
 
-   Bases: ``nbt.nbt.TAG``, ```_abcoll.MutableMapping`` <http://docs.py
-   thon.org/3.2/library/collections.html#_abcoll.MutableMapping>`_
+   Bases: ``nbt.nbt.TAG``,
+
+   ```_abcoll.MutableMapping`` <http://docs.python.org/3.2/library/collections.html#_abcoll.MutableMapping>`_
 
    TAG_Compound, comparable to a collections.OrderedDict with an
    intrinsic name

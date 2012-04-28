@@ -9,8 +9,9 @@ format.
 
 exception exception nbt.world.UnknownWorldFormat(msg)
 
-   Bases: ```exceptions.Exception`` <http://docs.python.org/3.2/librar
-   y/exceptions.html#exceptions.Exception>`_
+   Bases:
+
+   ```exceptions.Exception`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
    Unknown or invalid world folder.
 
@@ -18,8 +19,9 @@ exception exception nbt.world.UnknownWorldFormat(msg)
 
 exception exception nbt.world.InconceivedChunk
 
-   Bases: ```exceptions.LookupError`` <http://docs.python.org/3.2/libr
-   ary/exceptions.html#exceptions.LookupError>`_
+   Bases:
+
+   ```exceptions.LookupError`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.LookupError>`_
 
    Specified chunk has not yet been generated
 
