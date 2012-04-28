@@ -5,7 +5,8 @@ NBT's documentation
 NBT is a Named Binary Tag parser based upon the specification by
 Markus Persson.
 
-From the *Named Binary Tag specification*:
+From the `*Named Binary Tag specification* <wiki/Specification#nbt-
+specification>`_:
 
    "NBT (Named Binary Tag) is a tag based binary format designed to
    carry large amounts of binary data with smaller amounts of
@@ -16,17 +17,17 @@ Chunks and World folders in Minecraft, the main use case for the NBT
 format.
 
 
-"nbt" Package
-=============
+``nbt`` Package
+===============
 
 
 Modules
 -------
 
-* "nbt.nbt" Module
-* "nbt.chunk" Module
-* "nbt.region" Module
-* "nbt.world" Module
+* ```nbt.nbt`` Module <wiki/Nbt>`_
+* ```nbt.chunk`` Module <wiki/Chunk>`_
+* ```nbt.region`` Module <wiki/Region>`_
+* ```nbt.world`` Module <wiki/World>`_
 
 Constants
 ---------
@@ -48,15 +49,15 @@ nbt._get_version()
 Auxiliary Documentation
 =======================
 
-* Examples
-* Named Binary Tag specification
-* Unit tests
+* `Examples <wiki/Examples>`_
+* `Named Binary Tag specification <wiki/Specification>`_
+* `Unit tests <wiki/Tests>`_
 
 Indices and tables
 ==================
 
-* *Index*
+* `*Index* <wiki/Genindex>`_
 
-* *Module Index*
+* `*Module Index* <wiki/Py-Modindex>`_
 
-* *Search Page*
+* `*Search Page* <wiki/Search>`_

@@ -1,14 +1,18 @@
+.. _module-nbt-region:
 
-"nbt.region" Module
-*******************
+
+``nbt.region`` Module
+*********************
 
 Handle a region file, containing 32x32 chunks For more info of the
 region file format look:
-http://www.minecraftwiki.net/wiki/Beta_Level_Format
+`http://www.minecraftwiki.net/wiki/Beta_Level_Format
+<http://www.minecraftwiki.net/wiki/Beta_Level_Format>`_
 
 exception exception nbt.region.RegionHeaderError(msg)
 
-   Bases: "exceptions.Exception"
+   Bases: ```exceptions.Exception`` <http://docs.python.org/3.2/librar
+   y/exceptions.html#exceptions.Exception>`_
 
    Error in the header of the region file for a given chunk.
 
@@ -16,59 +20,31 @@ exception exception nbt.region.RegionHeaderError(msg)
 
 exception exception nbt.region.ChunkHeaderError(msg)
 
-   Bases: "exceptions.Exception"
+   Bases: ```exceptions.Exception`` <http://docs.python.org/3.2/librar
+   y/exceptions.html#exceptions.Exception>`_
 
-   Error in the header of a chunk, included the bytes of length and
-   byte version.
+   Error in the header of a chunk.
 
    __init__(msg)
 
 exception exception nbt.region.ChunkDataError(msg)
 
-   Bases: "exceptions.Exception"
+   Bases: ```exceptions.Exception`` <http://docs.python.org/3.2/librar
+   y/exceptions.html#exceptions.Exception>`_
 
-   Error in the data of a chunk.
+   Error in the data of a chunk, included the bytes of length and byte
+   version.
 
    __init__(msg)
 
 class class nbt.region.RegionFile(filename=None, fileobj=None)
 
-   Bases: "object"
+   Bases: ``object``
 
    A convenience class for extracting NBT files from the Minecraft
    Beta Region Format.
 
    __init__(filename=None, fileobj=None)
-
-      Read a region file by filename of file object. The fileobj is
-      not closed after use; it is the callers responibility to close
-      that.
-
-   header = None
-
-      dict containing the metadata found in the 8 kiByte header:
-      (x,y): (offset, sectionlength, timestamp, status) offset counts
-      in 4 kiByte sectors, starting from the start of the file. (24
-      bit int) blocklength is in 4 kiByte sectors (8 bit int)
-      timestamp is a Unix timestamps (seconds since epoch) (32 bits)
-      status is determined from offset, sectionlength and file size.
-      Status can be any of: - STATUS_CHUNK_IN_HEADER -
-      STATUS_CHUNK_OUT_OF_FILE - STATUS_CHUNK_OK -
-      STATUS_CHUNK_NOT_CREATED
-
-   chunk_headers = None
-
-      dict containing the metadata found in each chunk block: (x,y):
-      (length, compression, chunk_status) chunk length in bytes,
-      starting from the compression byte (32 bit int) compression is 1
-      (Gzip) or 2 (bzip) (8 bit int) chunk_status is determined from
-      sectionlength and status (as found in the header). chunk_status
-      can be any of: - STATUS_CHUNK_MISMATCHED_LENGTHS (status will be
-      STATUS_CHUNK_OK) - STATUS_CHUNK_ZERO_LENGTH (status will be
-      STATUS_CHUNK_OK) - STATUS_CHUNK_IN_HEADER -
-      STATUS_CHUNK_OUT_OF_FILE - STATUS_CHUNK_OK -
-      STATUS_CHUNK_NOT_CREATED If the chunk is not defined, the tuple
-      is (None, None, STATUS_CHUNK_NOT_CREATED)
 
    init_header()
 

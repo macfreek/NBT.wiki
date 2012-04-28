@@ -1,18 +1,21 @@
+.. _module-nbt-nbt:
 
-"nbt.nbt" Module
-****************
+
+``nbt.nbt`` Module
+******************
 
 Handle the NBT (Named Binary Tag) data format
 
 exception exception nbt.nbt.MalformedFileError
 
-   Bases: "exceptions.Exception"
+   Bases: ```exceptions.Exception`` <http://docs.python.org/3.2/librar
+   y/exceptions.html#exceptions.Exception>`_
 
    Exception raised on parse error.
 
 class class nbt.nbt.TAG(value=None, name=None)
 
-   Bases: "object"
+   Bases: ``object``
 
    TAG, a variable with an intrinsic name.
 
@@ -54,68 +57,69 @@ class class nbt.nbt.TAG(value=None, name=None)
 
 class class nbt.nbt.TAG_Byte(value=None, name=None, buffer=None)
 
-   Bases: "nbt.nbt._TAG_Numeric"
+   Bases: ``nbt.nbt._TAG_Numeric``
 
    Represent a single tag storing 1 byte.
 
    id = 1
 
-   fmt = <Struct object at 0x101fbdce0>
+   fmt = <Struct object at 0x10e1b9110>
 
 class class nbt.nbt.TAG_Short(value=None, name=None, buffer=None)
 
-   Bases: "nbt.nbt._TAG_Numeric"
+   Bases: ``nbt.nbt._TAG_Numeric``
 
    Represent a single tag storing 1 short.
 
    id = 2
 
-   fmt = <Struct object at 0x101fbdd18>
+   fmt = <Struct object at 0x10e1b9148>
 
 class class nbt.nbt.TAG_Int(value=None, name=None, buffer=None)
 
-   Bases: "nbt.nbt._TAG_Numeric"
+   Bases: ``nbt.nbt._TAG_Numeric``
 
    Represent a single tag storing 1 int.
 
    id = 3
 
-   fmt = <Struct object at 0x101fbdd50>
+   fmt = <Struct object at 0x10e1b9180>
 
 class class nbt.nbt.TAG_Long(value=None, name=None, buffer=None)
 
-   Bases: "nbt.nbt._TAG_Numeric"
+   Bases: ``nbt.nbt._TAG_Numeric``
 
    Represent a single tag storing 1 long.
 
    id = 4
 
-   fmt = <Struct object at 0x101f9c340>
+   fmt = <Struct object at 0x10e187308>
 
 class class nbt.nbt.TAG_Float(value=None, name=None, buffer=None)
 
-   Bases: "nbt.nbt._TAG_Numeric"
+   Bases: ``nbt.nbt._TAG_Numeric``
 
    Represent a single tag storing 1 IEE-754 floating point number.
 
    id = 5
 
-   fmt = <Struct object at 0x101fbdd88>
+   fmt = <Struct object at 0x10e1b91b8>
 
 class class nbt.nbt.TAG_Double(value=None, name=None, buffer=None)
 
-   Bases: "nbt.nbt._TAG_Numeric"
+   Bases: ``nbt.nbt._TAG_Numeric``
 
    Represent a single tag storing 1 IEE-754 double precision floating
    point number.
 
    id = 6
 
-   fmt = <Struct object at 0x101fbddc0>
+   fmt = <Struct object at 0x10e1b91f0>
 
 class class nbt.nbt.TAG_Byte_Array(name=None, buffer=None)
 
-   Bases: "nbt.nbt.TAG", "_abcoll.MutableSequence"
+   Bases: ``nbt.nbt.TAG``, ```_abcoll.MutableSequence`` <http://docs.p
+   ython.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
 
    TAG_Byte_Array, comparable to a collections.UserList with an
    intrinsic name whose values must be bytes
@@ -146,7 +150,8 @@ class class nbt.nbt.TAG_Byte_Array(name=None, buffer=None)
 
 class class nbt.nbt.TAG_Int_Array(name=None, buffer=None)
 
-   Bases: "nbt.nbt.TAG", "_abcoll.MutableSequence"
+   Bases: ``nbt.nbt.TAG``, ```_abcoll.MutableSequence`` <http://docs.p
+   ython.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
 
    TAG_Int_Array, comparable to a collections.UserList with an
    intrinsic name whose values must be integers
@@ -177,7 +182,8 @@ class class nbt.nbt.TAG_Int_Array(name=None, buffer=None)
 
 class class nbt.nbt.TAG_String(value=None, name=None, buffer=None)
 
-   Bases: "nbt.nbt.TAG", "_abcoll.Sequence"
+   Bases: ``nbt.nbt.TAG``, ```_abcoll.Sequence`` <http://docs.python.o
+   rg/3.2/library/collections.html#_abcoll.Sequence>`_
 
    TAG_String, comparable to a collections.UserString with an
    intrinsic name
@@ -198,7 +204,8 @@ class class nbt.nbt.TAG_String(value=None, name=None, buffer=None)
 
 class class nbt.nbt.TAG_List(type=None, value=None, name=None, buffer=None)
 
-   Bases: "nbt.nbt.TAG", "_abcoll.MutableSequence"
+   Bases: ``nbt.nbt.TAG``, ```_abcoll.MutableSequence`` <http://docs.p
+   ython.org/3.2/library/collections.html#_abcoll.MutableSequence>`_
 
    TAG_List, comparable to a collections.UserList with an intrinsic
    name
@@ -233,7 +240,8 @@ class class nbt.nbt.TAG_List(type=None, value=None, name=None, buffer=None)
 
 class class nbt.nbt.TAG_Compound(buffer=None)
 
-   Bases: "nbt.nbt.TAG", "_abcoll.MutableMapping"
+   Bases: ``nbt.nbt.TAG``, ```_abcoll.MutableMapping`` <http://docs.py
+   thon.org/3.2/library/collections.html#_abcoll.MutableMapping>`_
 
    TAG_Compound, comparable to a collections.OrderedDict with an
    intrinsic name
@@ -268,7 +276,7 @@ class class nbt.nbt.TAG_Compound(buffer=None)
 
 class class nbt.nbt.NBTFile(filename=None, buffer=None, fileobj=None)
 
-   Bases: "nbt.nbt.TAG_Compound"
+   Bases: ``nbt.nbt.TAG_Compound``
 
    Represent an NBT file object.
 

@@ -1,10 +1,12 @@
+.. _tests:
+
 
 Unit tests
 **********
 
 
-"downloadsample" script
-=======================
+``downloadsample`` script
+=========================
 
 Download a Minecraft sample world from GitHub and verify the SHA256
 checksum.
@@ -81,21 +83,22 @@ downloadsample.cleanup_temp_world(tmpfolder)
    Remove a temporary directory
 
 
-"nbttests" unit test
-====================
+``nbttests`` unit test
+======================
 
-Unit tests for *nbt.nbt Module*
+Unit tests for `*nbt.nbt Module* <Nbt#module-nbt-nbt>`_
 
 class class nbttests.BugfixTest(methodName='runTest')
 
-   Bases: "unittest.case.TestCase"
+   Bases: ``unittest.case.TestCase``
 
    Bugfix regression tests.
 
    testEmptyFiles()
 
       Opening an empty file causes an uncaught exception.
-      https://github.com/twoolie/NBT/issues/issue/4
+      `https://github.com/twoolie/NBT/issues/issue/4
+      <https://github.com/twoolie/NBT/issues/issue/4>`_
 
    testProperlyClosed()
 
@@ -104,7 +107,7 @@ class class nbttests.BugfixTest(methodName='runTest')
 
 class class nbttests.ReadWriteTest(methodName='runTest')
 
-   Bases: "unittest.case.TestCase"
+   Bases: ``unittest.case.TestCase``
 
    test that we can read the test file correctly
 
@@ -120,7 +123,7 @@ class class nbttests.ReadWriteTest(methodName='runTest')
 
 class class nbttests.TreeManipulationTest(methodName='runTest')
 
-   Bases: "unittest.case.TestCase"
+   Bases: ``unittest.case.TestCase``
 
    setUp()
 
@@ -132,7 +135,7 @@ class class nbttests.TreeManipulationTest(methodName='runTest')
 
 class class nbttests.EmptyStringTest(methodName='runTest')
 
-   Bases: "unittest.case.TestCase"
+   Bases: ``unittest.case.TestCase``
 
    setUp()
 
@@ -141,25 +144,25 @@ class class nbttests.EmptyStringTest(methodName='runTest')
    testWriteEmptyString()
 
 
-"chunktests" unit test
-======================
+``chunktests`` unit test
+========================
 
-Unit tests for *nbt.chunk Module*
-
-*No tests available (yet)*
-
-
-"regiontests" unit test
-=======================
-
-Unit tests for *nbt.region Module*
+Unit tests for `*nbt.chunk Module* <Chunk#module-nbt-chunk>`_
 
 *No tests available (yet)*
 
 
-"worldtests" unit test
-======================
+``regiontests`` unit test
+=========================
 
-Unit tests for *nbt.world Module*
+Unit tests for `*nbt.region Module* <Region#module-nbt-region>`_
+
+*No tests available (yet)*
+
+
+``worldtests`` unit test
+========================
+
+Unit tests for `*nbt.world Module* <World#module-nbt-world>`_
 
 *No tests available (yet)*

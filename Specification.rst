@@ -1,9 +1,12 @@
+.. _nbt-specification:
+
 
 Named Binary Tag specification
 ******************************
 
 This specification was written by Markus Persson and was available at
-http://www.minecraft.net/docs/NBT.txt between 2010 and 2011.
+`http://www.minecraft.net/docs/NBT.txt
+<http://www.minecraft.net/docs/NBT.txt>`_ between 2010 and 2011.
 
 NBT (Named Binary Tag) is a tag based binary format designed to carry
 large amounts of binary data with smaller amounts of additional data.
@@ -178,8 +181,9 @@ The tag types and respective payloads are:
    Notes:
       This payload type was added to the specification in March 2012.
 
-Decoding example: (Use http://www.minecraft.net/docs/test.nbt to test
-your implementation)
+Decoding example: (Use `http://www.minecraft.net/docs/test.nbt
+<http://www.minecraft.net/docs/test.nbt>`_ to test your
+implementation)
 
 First we start by reading a Named Tag. After unzipping the stream, the
 first byte is a 10. That means the tag is a TAG_Compound (as expected
@@ -213,7 +217,9 @@ So we ended up with this:
    }
 
 For a slightly longer test, download
-http://www.minecraft.net/docs/bigtest.nbt You should end up with this:
+`http://www.minecraft.net/docs/bigtest.nbt
+<http://www.minecraft.net/docs/bigtest.nbt>`_ You should end up with
+this:
 
    TAG_Compound("Level"): 11 entries
    {

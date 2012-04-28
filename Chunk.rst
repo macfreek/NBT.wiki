@@ -1,13 +1,15 @@
+.. _module-nbt-chunk:
 
-"nbt.chunk" Module
-******************
+
+``nbt.chunk`` Module
+********************
 
 Handles a single chunk of data (16x16x128 blocks) from a Minecraft
 save. Chunk is currently McRegion only.
 
 class class nbt.chunk.Chunk(nbt)
 
-   Bases: "object"
+   Bases: ``object``
 
    Class for representing a single chunk.
 
@@ -23,7 +25,7 @@ class class nbt.chunk.Chunk(nbt)
 
 class class nbt.chunk.BlockArray(blocksBytes=None, dataBytes=None)
 
-   Bases: "object"
+   Bases: ``object``
 
    Convenience class for dealing with a Block/data byte array.
 
