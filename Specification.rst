@@ -14,6 +14,8 @@ An NBT file consists of a single GZIPped Named Tag of type TAG_Compound.
 
 A Named Tag has the following format:
 
+::
+
     byte tagType
     TAG_String name
     [payload]
@@ -231,6 +233,8 @@ TAG_Compound is over, and indeed all of the NBT file.
 
 So we ended up with this:
 
+::
+
     TAG_Compound("hello world"): 1 entries
     {
        TAG_String("name"): Bananrama
@@ -238,6 +242,8 @@ So we ended up with this:
 
 For a slightly longer test, download http://www.minecraft.net/docs/bigtest.nbt
 You should end up with this:
+
+::
 
     TAG_Compound("Level"): 11 entries
     {
