@@ -8,6 +8,8 @@ Persson.
 From the `Named Binary Tag specification
 <wiki/Specification#nbt-specification>`_:
 
+..
+
     "NBT (Named Binary Tag) is a tag based binary format designed to carry
     large amounts of binary data with smaller amounts of additional data."
 
@@ -30,7 +32,7 @@ Modules
 Constants
 ---------
 
-nbt.VERSION = (1, 3)
+``nbt.VERSION = (1, 3)``
 
     NBT version as tuple. The version currently only contains major and minor
     revision number, but not (yet) patch and build identifiers.
@@ -39,7 +41,7 @@ nbt.VERSION = (1, 3)
 Functions
 ---------
 
-nbt._get_version()
+``nbt._get_version()``
 
     Return the NBT version as string.
 

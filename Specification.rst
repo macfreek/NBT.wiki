@@ -33,108 +33,133 @@ identified Tags (such as TAG_String above) only contains the payload.
 
 The tag types and respective payloads are:
 
-    TYPE:
+..
+
+    Key:
+        Value
+
+..
+
+    :TYPE:
         0
 
-    NAME:
+    :NAME:
         TAG_End
 
-    Payload:
+    :Payload:
         None.
 
-    Note:
+    :Note:
         This tag is used to mark the end of a list. Cannot be named! If type 0
         appears where a Named Tag is expected, the name is assumed to be "".
         (In other words, this Tag is always just a single 0 byte when named,
         and nothing in all other cases)
 
-    TYPE:
+..
+
+    :TYPE:
         1
 
-    NAME:
+    :NAME:
         TAG_Byte
 
-    Payload:
+    :Payload:
         * A single signed byte (8 bits)
 
-    TYPE:
+..
+
+    :TYPE:
         2
 
-    NAME:
+    :NAME:
         TAG_Short
 
-    Payload:
+    :Payload:
         * A signed short (16 bits, big endian)
 
-    TYPE:
+..
+
+    :TYPE:
         3
 
-    NAME:
+    :NAME:
         TAG_Int
 
-    Payload:
+    :Payload:
         * A signed short (32 bits, big endian)
 
-    TYPE:
+..
+
+    :TYPE:
         4
 
-    NAME:
+    :NAME:
         TAG_Long
 
-    Payload:
+    :Payload:
         * A signed long (64 bits, big endian)
 
-    TYPE:
+..
+
+    :TYPE:
         5
 
-    NAME:
+    :NAME:
         TAG_Float
 
-    Payload:
+    :Payload:
         * A floating point value (32 bits, big endian, IEEE 754-2008,
           binary32)
 
-    TYPE:
+..
+
+    :TYPE:
         6
 
-    NAME:
+    :NAME:
         TAG_Double
 
-    Payload:
+    :Payload:
         * A floating point value (64 bits, big endian, IEEE 754-2008,
           binary64)
 
-    TYPE:
+..
+
+    :TYPE:
         7
 
-    NAME:
+    :NAME:
         TAG_Byte_Array
 
-    Payload:
+    :Payload:
         * TAG_Int length
 
         * An array of bytes of unspecified format. The length of this array is
           <length> bytes
 
-    TYPE:
+..
+
+    :TYPE:
         8
 
-    NAME:
+    :NAME:
         TAG_String
 
-    Payload:
+    :Payload:
         * TAG_Short length
 
         * An array of bytes defining a string in UTF-8 format. The length of
           this array is <length> bytes
 
-    TYPE:
+..
+
+    :TYPE:
         9
 
-    NAME:
+    :NAME:
         TAG_List
 
-    Payload:
+    :Payload:
         * TAG_Byte tagId
 
         * TAG_Int length
@@ -142,38 +167,42 @@ The tag types and respective payloads are:
         * A sequential list of Tags (not Named Tags), of type <typeId>. The
           length of this array is <length> Tags
 
-    Notes:
+    :Notes:
         All tags share the same type.
 
-    TYPE:
+..
+
+    :TYPE:
         10
 
-    NAME:
+    :NAME:
         TAG_Compound
 
-    Payload:
+    :Payload:
         * A sequential list of Named Tags. This array keeps going until a
           TAG_End is found.
 
         * TAG_End end
 
-    Notes:
+    :Notes:
         If there's a nested TAG_Compound within this tag, that one will also
         have a TAG_End, so simply reading until the next TAG_End will not
         work. The names of the named tags have to be unique within each
         TAG_Compound The order of the tags is not guaranteed.
 
-    TYPE:
+..
+
+    :TYPE:
         11
 
-    NAME:
+    :NAME:
         TAG_Int_Array
 
-    Payload:
+    :Payload:
         * An array of signed integers (32 bits, big endian). The length of
           this array is <4*length> bytes
 
-    Notes:
+    :Notes:
         This payload type was added to the specification in March 2012.
 
 Decoding example: (Use http://www.minecraft.net/docs/test.nbt to test your
