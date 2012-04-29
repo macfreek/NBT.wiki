@@ -4,76 +4,73 @@
 ``nbt.world`` Module
 ********************
 
-Handles a Minecraft world save using either the Anvil or McRegion
-format.
+Handles a Minecraft world save using either the Anvil or McRegion format.
 
 exception exception nbt.world.UnknownWorldFormat(msg)
 
-   Bases:
+    Bases: `exceptions.Exception
+    <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
-   ```exceptions.Exception`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
+    Unknown or invalid world folder.
 
-   Unknown or invalid world folder.
-
-   __init__(msg)
+    __init__(msg)
 
 exception exception nbt.world.InconceivedChunk
 
-   Bases:
+    Bases: `exceptions.LookupError
+    <http://docs.python.org/3.2/library/exceptions.html#exceptions.LookupError>`_
 
-   ```exceptions.LookupError`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.LookupError>`_
-
-   Specified chunk has not yet been generated
+    Specified chunk has not yet been generated
 
 class class nbt.world.McRegionWorldFolder(world_folder)
 
-   Bases: ``nbt.world._BaseWorldFolder``
+    Bases: ``nbt.world._BaseWorldFolder``
 
-   Represents a world save using the old McRegion format.
+    Represents a world save using the old McRegion format.
 
-   type = 'McRegion'
+    type = 'McRegion'
 
-   extension = 'mcr'
+    extension = 'mcr'
 
-   chunkclass
+    chunkclass
 
-      alias of ``Chunk``
+        alias of ``Chunk``
 
 class class nbt.world.AnvilWorldFolder(world_folder)
 
-   Bases: ``nbt.world._BaseWorldFolder``
+    Bases: ``nbt.world._BaseWorldFolder``
 
-   Represents a world save using the new Anvil format.
+    Represents a world save using the new Anvil format.
 
-   type = 'Anvil'
+    type = 'Anvil'
 
-   extension = 'mca'
+    extension = 'mca'
 
-   chunkclass
+    chunkclass
 
-      alias of ``Chunk``
+        alias of ``Chunk``
 
 nbt.world.WorldFolder = <nbt.world._WorldFolderFactory instance at 0x101f77c20>
 
-   Factory instance that returns a AnvilWorldFolder or
-   McRegionWorldFolder instance, or raise a UnknownWorldFormat.
+    Factory instance that returns a AnvilWorldFolder or McRegionWorldFolder
+    instance, or raise a UnknownWorldFormat.
 
 class class nbt.world.BoundingBox(minx=None, maxx=None, miny=None, maxy=None, minz=None, maxz=None)
 
-   Bases: ``object``
+    Bases: ``object``
 
-   A bounding box of x,y,z coordinates.
+    A bounding box of x,y,z coordinates.
 
-   __init__(minx=None, maxx=None, miny=None, maxy=None, minz=None, maxz=None)
+    __init__(minx=None, maxx=None, miny=None, maxy=None, minz=None, maxz=None)
 
-   expand(x, y, z)
+    expand(x, y, z)
 
-      Expands the bounding
+        Expands the bounding
 
-   lenx()
+    lenx()
 
-   leny()
+    leny()
 
-   lenz()
+    lenz()
 
-   __repr__()
+    __repr__()

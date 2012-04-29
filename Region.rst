@@ -4,98 +4,121 @@
 ``nbt.region`` Module
 *********************
 
-Handle a region file, containing 32x32 chunks For more info of the
-region file format look:
-http://www.minecraftwiki.net/wiki/Beta_Level_Format
+Handle a region file, containing 32x32 chunks For more info of the region file
+format look: http://www.minecraftwiki.net/wiki/Beta_Level_Format
 
 exception exception nbt.region.RegionHeaderError(msg)
 
-   Bases:
+    Bases: `exceptions.Exception
+    <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
-   ```exceptions.Exception`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
+    Error in the header of the region file for a given chunk.
 
-   Error in the header of the region file for a given chunk.
-
-   __init__(msg)
+    __init__(msg)
 
 exception exception nbt.region.ChunkHeaderError(msg)
 
-   Bases:
+    Bases: `exceptions.Exception
+    <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
-   ```exceptions.Exception`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
+    Error in the header of a chunk, included the bytes of length and byte
+    version.
 
-   Error in the header of a chunk.
-
-   __init__(msg)
+    __init__(msg)
 
 exception exception nbt.region.ChunkDataError(msg)
 
-   Bases:
+    Bases: `exceptions.Exception
+    <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
-   ```exceptions.Exception`` <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
+    Error in the data of a chunk.
 
-   Error in the data of a chunk, included the bytes of length and byte
-   version.
-
-   __init__(msg)
+    __init__(msg)
 
 class class nbt.region.RegionFile(filename=None, fileobj=None)
 
-   Bases: ``object``
+    Bases: ``object``
 
-   A convenience class for extracting NBT files from the Minecraft
-   Beta Region Format.
+    A convenience class for extracting NBT files from the Minecraft Beta
+    Region Format.
 
-   __init__(filename=None, fileobj=None)
+    __init__(filename=None, fileobj=None)
 
-   init_header()
+        Read a region file by filename of file object. The fileobj is not
+        closed after use; it is the callers responibility to close that.
 
-   parse_header()
+    header = None
 
-      Read the region header and stores: offset, length and status.
+        dict containing the metadata found in the 8 kiByte header: (x,y):
+        (offset, sectionlength, timestamp, status) offset counts in 4 kiByte
+        sectors, starting from the start of the file. (24 bit int) blocklength
+        is in 4 kiByte sectors (8 bit int) timestamp is a Unix timestamps
+        (seconds since epoch) (32 bits) status is determined from offset,
+        sectionlength and file size. Status can be any of: -
+        STATUS_CHUNK_IN_HEADER - STATUS_CHUNK_OUT_OF_FILE - STATUS_CHUNK_OK -
+        STATUS_CHUNK_NOT_CREATED
 
-   parse_chunk_headers()
+    chunk_headers = None
 
-   locate_free_space()
+        dict containing the metadata found in each chunk block: (x,y):
+        (length, compression, chunk_status) chunk length in bytes, starting
+        from the compression byte (32 bit int) compression is 1 (Gzip) or 2
+        (bzip) (8 bit int) chunk_status is determined from sectionlength and
+        status (as found in the header). chunk_status can be any of: -
+        STATUS_CHUNK_MISMATCHED_LENGTHS (status will be STATUS_CHUNK_OK) -
+        STATUS_CHUNK_ZERO_LENGTH (status will be STATUS_CHUNK_OK) -
+        STATUS_CHUNK_IN_HEADER - STATUS_CHUNK_OUT_OF_FILE - STATUS_CHUNK_OK -
+        STATUS_CHUNK_NOT_CREATED If the chunk is not defined, the tuple is
+        (None, None, STATUS_CHUNK_NOT_CREATED)
 
-   get_chunks()
+    init_header()
 
-      Return coordinates and length of all chunks.
+    parse_header()
 
-      Warning: despite the name, this function does not actually
-      return the chunk, but merely it's metadata. Use get_chunk(x,z)
-      to get the NBTFile, and then Chunk() to get the actual chunk.
+        Read the region header and stores: offset, length and status.
 
-   get_chunk_coords()
+    parse_chunk_headers()
 
-      Return coordinates and length of all chunks.
+    locate_free_space()
 
-   iter_chunks()
+    get_chunks()
 
-      Return an iterater over all chunks present in the region.
-      Warning: this function returns a NBTFile() object, use
-      Chunk(nbtfile) to get a Chunk instance.
+        Return coordinates and length of all chunks.
 
-   get_timestamp(x, z)
+        Warning: despite the name, this function does not actually return the
+        chunk, but merely it's metadata. Use get_chunk(x,z) to get the
+        NBTFile, and then Chunk() to get the actual chunk.
 
-      Return the timestamp of when this region file was last modified.
+    get_chunk_coords()
 
-   chunk_count()
+        Return coordinates and length of all chunks.
 
-   get_nbt(x, z)
+    iter_chunks()
 
-   get_chunk(x, z)
+        Return an iterater over all chunks present in the region. Warning:
+        this function returns a NBTFile() object, use Chunk(nbtfile) to get a
+        Chunk instance.
 
-      Return a NBTFile
+    get_timestamp(x, z)
 
-   write_chunk(x, z, nbt_file)
+        Return the timestamp of when this region file was last modified.
 
-      A smart chunk writer that uses extents to trade off between
-      fragmentation and cpu time.
+    chunk_count()
 
-   unlink_chunk(x, z)
+    get_nbt(x, z)
 
-      Remove a chunk from the header of the region file (write zeros
-      in the offset of the chunk). Using only this method leaves the
-      chunk data intact, fragmenting the region file (unconfirmed).
-      This is an start to a better function remove_chunk
+    get_chunk(x, z)
+
+        Return a NBTFile
+
+    write_chunk(x, z, nbt_file)
+
+        A smart chunk writer that uses extents to trade off between
+        fragmentation and cpu time.
+
+    unlink_chunk(x, z)
+
+        Remove a chunk from the header of the region file (write zeros in the
+        offset of the chunk). Using only this method leaves the chunk data
+        intact, fragmenting the region file (unconfirmed). This is an start to
+        a better function remove_chunk
