@@ -32,7 +32,7 @@ Modules
 Constants
 ---------
 
-``*nbt.VERSION = (1, 3)*``
+*``nbt.VERSION = (1, 3)``*
 
     NBT version as tuple. The version currently only contains major and minor
     revision number, but not (yet) patch and build identifiers.
@@ -41,7 +41,7 @@ Constants
 Functions
 ---------
 
-``*nbt._get_version()*``
+*``nbt._get_version()``*
 
     Return the NBT version as string.
 
