@@ -16,14 +16,6 @@ From the `Named Binary Tag specification
 This project also contains helper classes for dealing with Regions, Chunks and
 World folders in Minecraft, the main use case for the NBT format.
 
-**class nbt.nbt.TAG(``value=None, name=None``)**
-
-**class nbt.nbt.TAG**(``value=None, name=None``)
-
-**class ****nbt.nbt.****TAG**(``value=None, name=None``)
-
-
-
 
 ``nbt`` Package
 ===============
@@ -40,7 +32,7 @@ Modules
 Constants
 ---------
 
-**``nbt.VERSION = (1, 3)``**
+``nbt.VERSION = (1, 3)``
 
     NBT version as tuple. The version currently only contains major and minor
     revision number, but not (yet) patch and build identifiers.
@@ -49,7 +41,7 @@ Constants
 Functions
 ---------
 
-**``nbt._get_version()``**
+**nbt._get_version()**
 
     Return the NBT version as string.
 
