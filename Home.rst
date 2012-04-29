@@ -16,6 +16,15 @@ From the `Named Binary Tag specification
 This project also contains helper classes for dealing with Regions, Chunks and
 World folders in Minecraft, the main use case for the NBT format.
 
+**``class nbt.nbt.TAG(value=None, name=None)``**
+
+``**class nbt.nbt.TAG(value=None, name=None)**``
+
+** ``class nbt.nbt.TAG(value=None, name=None)`` **
+
+`` **class nbt.nbt.TAG(value=None, name=None)** ``
+
+
 
 ``nbt`` Package
 ===============
