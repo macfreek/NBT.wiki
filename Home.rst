@@ -51,7 +51,7 @@ Auxiliary Documentation
 
 * `Examples <wiki/Examples>`_
 * `Named Binary Tag specification <wiki/Specification>`_
-* `NBT Releases <wiki/Changelog>`_
+* `Changelog <wiki/Changelog>`_
 * `Unit tests <wiki/Tests>`_
 
 Indices and tables
