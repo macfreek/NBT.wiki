@@ -31,6 +31,10 @@ Backward Incompatible Changes since 1.3.0
 
 * WorldFolder is no longer a class, but a factory function
 
+* The fileobj parameter in *RegionFile(fileobj)* is no longer closed (similar
+  to the behaviour of e.g. GZipFile). It is the callers responsibility to
+  close these files.
+
 
 Known Bugs
 ----------
@@ -167,7 +171,7 @@ Backward Incompatible Changes since 1.0.0
 NBT 1.0.0 (28 February 2011)
 ============================
 
-* First major release
+* First major release (considered stable)
 
 * Reads and Parses NBT files
 
@@ -181,4 +185,4 @@ NBT 0.5.0 (8 August 2010)
 
 * First public release
 
-* Beta release (not )
+* Pre-release (not stable yet)
