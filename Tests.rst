@@ -124,11 +124,6 @@ Unit tests for `nbt.nbt Module <Nbt#module-nbt-nbt>`_
         Opening an empty file causes an uncaught exception.
         https://github.com/twoolie/NBT/issues/issue/4
 
-    **testProperlyClosed()**
-
-        test that files opened from a file name are closed after  being
-        written to. i.e. will read correctly in the future
-
 **class nbttests.ReadWriteTest(methodName='runTest')**
 
     Bases: ``unittest.case.TestCase``
@@ -144,6 +139,11 @@ Unit tests for `nbt.nbt Module <Nbt#module-nbt-nbt>`_
     **testWriteBig()**
 
     **testWriteback()**
+
+    **testProperlyClosed()**
+
+        test that files opened from a file name are closed after  being
+        written to. i.e. will read correctly in the future
 
 **class nbttests.TreeManipulationTest(methodName='runTest')**
 

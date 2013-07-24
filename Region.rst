@@ -7,6 +7,15 @@
 Handle a region file, containing 32x32 chunks For more info of the region file
 format look: http://www.minecraftwiki.net/wiki/Beta_Level_Format
 
+**exception nbt.region.NoRegionHeader(msg)**
+
+    Bases: `exceptions.Exception
+    <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
+
+    The size of the region file is too small to contain a header.
+
+    **__init__(msg)**
+
 **exception nbt.region.RegionHeaderError(msg)**
 
     Bases: `exceptions.Exception
@@ -44,8 +53,9 @@ format look: http://www.minecraftwiki.net/wiki/Beta_Level_Format
 
     **__init__(filename=None, fileobj=None)**
 
-        Read a region file by filename of file object. The fileobj is not
-        closed after use; it is the callers responibility to close that.
+        Read a region file by filename of file object.  If a fileobj is
+        specified, it is not closed after use; it is the callers responibility
+        to close that.
 
     ``header = None``
 
@@ -70,6 +80,10 @@ format look: http://www.minecraftwiki.net/wiki/Beta_Level_Format
         STATUS_CHUNK_IN_HEADER - STATUS_CHUNK_OUT_OF_FILE - STATUS_CHUNK_OK -
         STATUS_CHUNK_NOT_CREATED If the chunk is not defined, the tuple is
         (None, None, STATUS_CHUNK_NOT_CREATED)
+
+    **get_size()**
+
+        Returns the file object size.
 
     **init_header()**
 
@@ -113,12 +127,10 @@ format look: http://www.minecraftwiki.net/wiki/Beta_Level_Format
 
     **write_chunk(x, z, nbt_file)**
 
-        A smart chunk writer that uses extents to trade off between
-        fragmentation and cpu time.
+        A simple chunk writer.
 
     **unlink_chunk(x, z)**
 
         Remove a chunk from the header of the region file (write zeros in the
-        offset of the chunk). Using only this method leaves the chunk data
-        intact, fragmenting the region file (unconfirmed). This is an start to
-        a better function remove_chunk
+        offset of the chunk). Fragmentation is not a problem, Minecraft and
+        this nbt library write chunks in old free spaces when possible.

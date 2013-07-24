@@ -51,7 +51,7 @@ Handles a Minecraft world save using either the Anvil or McRegion format.
         alias of ``Chunk``
 
 ``nbt.world.WorldFolder = <nbt.world._WorldFolderFactory instance at
-0x101f77c20>``
+0x101e67050>``
 
     Factory instance that returns a AnvilWorldFolder or McRegionWorldFolder
     instance, or raise a UnknownWorldFormat.
