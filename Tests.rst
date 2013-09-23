@@ -4,6 +4,24 @@
 Unit tests
 **********
 
+The NBT library comes with a number of unit tests, although they have been
+added later and do not cover all possible methods and options available. These
+teste are automatically executed by the `Travis continuous integration service
+<https://travis-ci.org/>`_.
+
+
+Requirements
+============
+
+The unit tests are written with help of unittest2. This package is available
+in the standard library (as unittest) starting with Python 2.7. Python 2.6
+includes an older version of unittest, and unittest2 need to be manually
+installed:
+
+::
+
+    pip install unittest2
+
 
 ``downloadsample`` script
 =========================
@@ -122,7 +140,7 @@ Unit tests for `nbt.nbt Module <Nbt#module-nbt-nbt>`_
     **testEmptyFiles()**
 
         Opening an empty file causes an uncaught exception.
-        https://github.com/twoolie/NBT/issues/issue/4
+        https://github.com/twoolie/NBT/issue/4
 
 **class nbttests.ReadWriteTest(methodName='runTest')**
 
@@ -181,7 +199,350 @@ Unit tests for `nbt.chunk Module <Chunk#module-nbt-chunk>`_
 
 Unit tests for `nbt.region Module <Region#module-nbt-region>`_
 
-*No tests available (yet)*
+**regiontests.generate_level(bytesize=4)**
+
+    Generate a level, which is a given size in bytes.
+
+**regiontests.generate_compressed_level(minsize=2000, maxsize=None)**
+
+    Generate a level, which -when zlib compressed- is the given size in bytes.
+    Note: this returns the *UNCOMPRESSED* NBT file.
+
+**class regiontests.ReadWriteTest(methodName='runTest')**
+
+    Bases: ``unittest.case.TestCase``
+
+    Test to read, write and relocate chunks in a region file.
+
+    **setUp()**
+
+    **tearDown()**
+
+    **test000MethodFileSize()**
+
+        Test of the get_size() method. The regionfile has 27 sectors.
+
+    **test001MethodChunkCount()**
+
+        Test of the chunk_count() method. The regionfile has 21 chunks,
+        including 3-out of file chunks.
+
+    **test002MethodGetChunkCoords()**
+
+        Test of get_chunk_coords() method. Note: this function may be
+        deprecated in a later version of NBT.
+
+    **test003MethodIterChunks()**
+
+        Test of iter_chunks() method.
+
+    **test004SyntaxIterChunks()**
+
+        Test of iter(RegionFile) syntax.
+
+    **test005ParameterHeaders()**
+
+        read headers of chunk 9,0:  sector 6, 1 sector length, timestamp
+        1334530101, status STATUS_CHUNK_OK. read chunk headers of chunk 9,0:
+        lenght (incl. compression byte): 3969 bytes, zlip (2) compression,
+        status STATUS_CHUNK_OK.
+
+    **test006ParameterHeadersUndefinedChunk()**
+
+        read headers & chunk_headers of chunk 2,2
+
+    **test010ReadChunkZlibCompression()**
+
+        chunk 9,0: regular Zlib compression. Should be read OK.
+
+    **test011ReadChunkGzipCompression()**
+
+        chunk 10,0: deprecated GZip compression. Should be read OK.
+
+    **test012ReadChunkUncompressed()**
+
+        chunk 2,0: no compression. Should be read OK.
+
+    **test013ReadUnknownEncoding()**
+
+        chunk 11,0 has unknown encoding (3). Reading should raise a
+        ChunkDataError.
+
+    **test014ReadMalformedEncoding()**
+
+        chunk 3,0 has malformed content. Reading should raise a
+        ChunkDataError. This should not raise a MalformedFileError.
+
+    **test015ReadMalformedNBT()**
+
+        read chunk 5,1: valid compression, but not a valid NBT file. Reading
+        should raise a ChunkDataError.
+
+    **test016ReadChunkNonExistent()**
+
+        read chunk 2,2: does not exist. Reading should raise a
+        InconceivedChunk.
+
+    **test017ReadableChunks()**
+
+        Test which chunks are readable.
+
+    **test020ReadInHeader()**
+
+        read chunk 14,0: supposedly located in the header.  Reading should
+        raise a RegionHeaderError.
+
+    **test021ReadOutOfFile()**
+
+        read chunk 15,0: error (out of file)
+
+    **test022ReadZeroLengthHeader()**
+
+        read chunk 13,0: error (zero-length)
+
+    **test023ReadInvalidLengthChunk()**
+
+        zero-byte lengths in chunk. (4,1) read chunk 4,1: error (invalid)
+
+    **test024ReadZeroLengthChunk()**
+
+        read chunk 8,1: error (zero-length chunk)
+
+    **test025ReadChunkSizeExceedsSectorSize()**
+
+        read chunk 3,1: can be read, despite that the chunk content is longer
+        than the allocated sectors. In general, reading should either
+        succeeds, or raises a ChunkDataError. The status should be
+        STATUS_CHUNK_MISMATCHED_LENGTHS.
+
+    **test026ReadChunkOverlapping()**
+
+        chunk 4,0 and chunk 12,0 overlap: status should be
+        STATUS_CHUNK_OVERLAPPING
+
+    **test030GetTimestampOK()**
+
+        get_timestamp read chunk 9,0: OK
+
+    **test031GetTimestampBadChunk()**
+
+        read chunk 15,0: OK Data is out-out-of-file, but timestamp is still
+        there.
+
+    **test032GetTimestampNoChunk()**
+
+        read chunk 17,0: OK no data, but a timestamp
+
+    **test033GetTimestampMissing()**
+
+        read chunk 7,1: OK data, but no timestamp
+
+    **test040WriteNewChunk()**
+
+        read chunk 0,2: InconceivedError write 1 sector chunk 0,2 - read
+        location (<= 026), size (001), timestamp (non-zero).
+
+    **test041WriteAndReadNewChunk()**
+
+        write 1 sector chunk 0,2 read chunk 0,2: OK - compare writen and read
+        NBT file
+
+    **test042WriteExistingChunk()**
+
+        write 1 sector chunk 9,0 (should stay in 006) - read location (006)
+        and size (001).
+
+    **test043DeleteChunk()**
+
+        read chunk 6,0: OK unlink chunk 6,0 - check location, size, timestamp
+        (all should be 0) read chunk 6,0: InconceivedError
+
+    **test044UseEmptyChunks()**
+
+        write 1 sector chunk 1,2 (should go to 004) write 1 sector chunk 2,2
+        (should go to 010) write 1 sector chunk 3,2 (should go to 011) verify
+        file size remains 027*4096
+
+    **test050WriteNewChunk2sector()**
+
+        write 2 sector chunk 1,2 (should go to 010-011)
+
+    **test051WriteNewChunk4096byte()**
+
+        write 4091+5-byte (1 sector) chunk 1,2 (should go to 004)
+
+    **test052WriteNewChunk4097byte()**
+
+        write 4092+5-byte (2 sector) chunk 1,2 (should go to 010-011)
+
+    **test053WriteNewChunkIncreaseFile()**
+
+        write 3 sector chunk 2,2 (should go to 026-028 or 027-029) (increase
+        file size) verify file size is 29*4096
+
+    **test054WriteExistingChunkDecreaseSector()**
+
+        write 1 sector chunk 16,0 (should go to existing 017) (should free
+        sector 018) write 1 sector chunk 1,2 (should go to 004) write 1 sector
+        chunk 2,2 (should go to 010) write 1 sector chunk 3,2 (should go to
+        011) write 1 sector chunk 4,2 (should go to freed 018) write 1 sector
+        chunk 5,2 (should go to 026) verify file size remains 027*4096
+
+    **test055WriteChunkTooLarge(*args, **kwargs)**
+
+        Chunks of size >= 256 sectors are not supported by the file format
+        attempt to write a chunk 256 sectors in size should raise Exception
+
+    **test060WriteExistingChunkIncreaseSectorSameLocation()**
+
+        write 2 sector chunk 7,0 (should go to 003-004) (increase chunk size)
+
+    **test061WriteExistingChunkCorrectSize()**
+
+        write 2 sector chunk 3,1 (should go to 025-026) (increase sector size)
+
+    **test062WriteExistingChunkIncreaseSectorNewLocation()**
+
+        write 2 sector chunk 8,0 (should go to 004-005 or 010-011) verify
+        chunk_count remains 18 write 2 sector chunk 2,2 (should go to 010-011
+        or 004-005) verify that file size is not increased <= 027*4096 verify
+        chunk_count is 19
+
+    **test063WriteNewChunkFreedSectors()**
+
+        unlink chunk 6,0 unlink chunk 7,0 write 3 sector chunk 2,2 (should go
+        to 002-004) (file size should remain the same)
+
+    **test070WriteOutOfFileChunk()**
+
+        write 1 sector chunk 13,0 (should go to 004) Should not go to sector
+        30 (out-of-file location)
+
+    **test071WriteZeroLengthSectorChunk()**
+
+        write 1 sector chunk 13,0 (should go to 004) Verify sector 19 remains
+        untouched.
+
+    **test072WriteOverlappingChunkLong()**
+
+        write 2 sector chunk 4,0 (should go to 010-011) (free 014 & 016)
+        verify location is NOT 014 (because of overlap) write 1 sector chunk
+        1,2 (should go to 004) write 1 sector chunk 2,2 (should go to freed
+        014) write 1 sector chunk 3,2 (should go to freed 016) write 1 sector
+        chunk 4,2 (should go to 018) write 1 sector chunk 5,2 (should go to
+        026) verify file size remains 027*4096
+
+    **test073WriteOverlappingChunkSmall()**
+
+        write 1 sector chunk 12,0 (should go to 004) ("free" 015 for use by
+        4,0) verify location is NOT 015 verify sectors 15 and 16 are not
+        marked as "free", but remain in use by 4,0
+
+    **test074WriteOverlappingChunkSameLocation()**
+
+        write 1 sector chunk 12,0 (should go to 004) ("free" 012 for use by
+        4,0) write 3 sector chunk 4,0 (should stay in 014-016) verify file
+        size remains <= 027*4096
+
+    **test080FileTruncateLastChunkDecrease()**
+
+        write 1 sector chunk 3,1 (should remain in 025) (free 026) verify file
+        size is truncated: 26*4096 bytes
+
+    **test081FileTruncateFreeTail()**
+
+        delete chunk 3,1 (free 025: truncate file size) verify file size:
+        25*4096 bytes
+
+    **test082FileTruncateMergeFree()**
+
+        delete chunk 8,1 (free 024) delete chunk 3,1 (free 025: truncate file
+        size, including 024) verify file size: 24*4096 bytes
+
+    **test090DeleteNonExistingChunk()**
+
+        delete chunk 2,2
+
+    **test091DeleteNonInHeaderChunk()**
+
+        delete chunk 14,0. This should leave sector 1 untouched. verify sector
+        1 is unmodified, with the exception of timestamp for chunk 14,0.
+
+    **test092DeleteOutOfFileChunk()**
+
+        delete chunk 15,1 verify file size is not increased.
+
+    **test093DeleteChunkZeroTimestamp()**
+
+        delete chunk 17,0 verify timestamp is zeroed. both in get_timestamp()
+        and get_metadata()
+
+    **test100WriteZeroPadding()**
+
+        write 1 sector chunk 16,0 (should go to existing 017) (should free
+        sector 018) Check if unused bytes in sector 017 and all bytes in
+        sector 018 are zeroed.
+
+    **test101DeleteZeroPadding()**
+
+        unlink chunk 7,1 Check if all bytes in sector 022 are zeroed.
+
+    **test102DeleteOverlappingNoZeroPadding()**
+
+        unlink chunk 4,0. Due to overlapping chunks, bytes should not be
+        zeroed. Check if bytes in sector 015 are not all zeroed.
+
+    **test103MoveOverlappingNoZeroPadding()**
+
+        write 2 sector chunk 4,0 to a different location. Due to overlapping
+        chunks, bytes should not be zeroed. Check if bytes in sector 015 are
+        not all zeroed.
+
+    **test104DeleteZeroPaddingMismatchLength()**
+
+        unlink chunk 3,1. (which has a length mismatch) Check if bytes in
+        sector 025 are all zeroed. Check if first byte in sector 026 is not
+        zeroed.
+
+**class regiontests.EmptyFileTest(methodName='runTest')**
+
+    Bases: ``unittest.case.TestCase``
+
+    Test for 0-byte file support. These files should be treated as a valid
+    region file without any stored chunk.
+
+    ``static generate_level()``
+
+    **setUp()**
+
+    **test01ReadFile()**
+
+    **test02WriteFile()**
+
+**class regiontests.TruncatedFileTest(methodName='runTest')**
+
+    Bases: ``unittest.case.TestCase``
+
+    Test for truncated file support. These files should be treated as a valid
+    region file without any stored chunk.
+
+    **setUp()**
+
+    **tearDown()**
+
+    **test00FileProperties()**
+
+    **test01ReadChunk()**
+
+        Test if a block can be read, even when the file is truncated right
+        after the block data.
+
+    **test02ReplaceChunk()**
+
+        Test if writing the last block in a truncated file will extend the
+        file size to the sector boundary.
+
+    **test03WriteChunk()**
 
 
 ``worldtests`` unit test

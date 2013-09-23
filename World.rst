@@ -6,21 +6,14 @@
 
 Handles a Minecraft world save using either the Anvil or McRegion format.
 
-**exception nbt.world.UnknownWorldFormat(msg)**
+**exception nbt.world.UnknownWorldFormat(msg='')**
 
     Bases: `exceptions.Exception
     <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
 
     Unknown or invalid world folder.
 
-    **__init__(msg)**
-
-**exception nbt.world.InconceivedChunk**
-
-    Bases: `exceptions.LookupError
-    <http://docs.python.org/3.2/library/exceptions.html#exceptions.LookupError>`_
-
-    Specified chunk has not yet been generated
+    **__init__(msg='')**
 
 **class nbt.world.McRegionWorldFolder(world_folder)**
 
@@ -51,7 +44,7 @@ Handles a Minecraft world save using either the Anvil or McRegion format.
         alias of ``Chunk``
 
 ``nbt.world.WorldFolder = <nbt.world._WorldFolderFactory instance at
-0x101e67050>``
+0x105326290>``
 
     Factory instance that returns a AnvilWorldFolder or McRegionWorldFolder
     instance, or raise a UnknownWorldFormat.

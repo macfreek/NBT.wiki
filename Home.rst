@@ -53,6 +53,8 @@ Auxiliary Documentation
 * `Named Binary Tag specification <wiki/Specification>`_
 * `Changelog <wiki/Changelog>`_
 * `Unit tests <wiki/Tests>`_
+* `Documentation (information for maintainers of the NBT package)
+  <wiki/Documentation>`_
 
 Indices and tables
 ==================

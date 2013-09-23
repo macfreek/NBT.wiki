@@ -52,10 +52,10 @@ The tag types and respective payloads are:
         None.
 
     :Note:
-        This tag is used to mark the end of a list. Cannot be named! If type 0
-        appears where a Named Tag is expected, the name is assumed to be "".
-        (In other words, this Tag is always just a single 0 byte when named,
-        and nothing in all other cases)
+        This tag is used to mark the end of a compound list. Cannot be named!
+        If type 0 appears where a Named Tag is expected, the name is assumed
+        to be "". (In other words, this Tag is always just a single 0 byte
+        when named, and nothing in all other cases).
 
 ..
 
@@ -66,7 +66,7 @@ The tag types and respective payloads are:
         TAG_Byte
 
     :Payload:
-        * A single signed byte (8 bits)
+        * A single signed byte (8 bits).
 
 ..
 
@@ -77,7 +77,7 @@ The tag types and respective payloads are:
         TAG_Short
 
     :Payload:
-        * A signed short (16 bits, big endian)
+        * A signed short (16 bits, big endian).
 
 ..
 
@@ -88,7 +88,9 @@ The tag types and respective payloads are:
         TAG_Int
 
     :Payload:
-        * A signed short (32 bits, big endian)
+        * A signed short (32 bits, big endian).
+
+...
 
 ..
 
@@ -99,7 +101,7 @@ The tag types and respective payloads are:
         TAG_Long
 
     :Payload:
-        * A signed long (64 bits, big endian)
+        * A signed long (64 bits, big endian).
 
 ..
 
@@ -111,7 +113,7 @@ The tag types and respective payloads are:
 
     :Payload:
         * A floating point value (32 bits, big endian, IEEE 754-2008,
-          binary32)
+          binary32).
 
 ..
 
@@ -123,7 +125,7 @@ The tag types and respective payloads are:
 
     :Payload:
         * A floating point value (64 bits, big endian, IEEE 754-2008,
-          binary64)
+          binary64).
 
 ..
 
@@ -137,7 +139,7 @@ The tag types and respective payloads are:
         * TAG_Int length
 
         * An array of bytes of unspecified format. The length of this array is
-          <length> bytes
+          <length> bytes.
 
 ..
 
@@ -148,10 +150,10 @@ The tag types and respective payloads are:
         TAG_String
 
     :Payload:
-        * TAG_Short length
+        * TAG_Short length.
 
         * An array of bytes defining a string in UTF-8 format. The length of
-          this array is <length> bytes
+          this array is <length> bytes.
 
 ..
 
@@ -162,12 +164,12 @@ The tag types and respective payloads are:
         TAG_List
 
     :Payload:
-        * TAG_Byte tagId
+        * TAG_Byte tagId.
 
-        * TAG_Int length
+        * TAG_Int length.
 
         * A sequential list of Tags (not Named Tags), of type <typeId>. The
-          length of this array is <length> Tags
+          length of this array is <length> Tags.
 
     :Notes:
         All tags share the same type.
@@ -184,7 +186,7 @@ The tag types and respective payloads are:
         * A sequential list of Named Tags. This array keeps going until a
           TAG_End is found.
 
-        * TAG_End end
+        * TAG_End end.
 
     :Notes:
         If there's a nested TAG_Compound within this tag, that one will also
@@ -201,10 +203,10 @@ The tag types and respective payloads are:
         TAG_Int_Array
 
     :Payload:
-        * TAG_Int length
+        * TAG_Int length.
 
         * An array of signed integers (32 bits, big endian). The length of
-          this array is <4*length> bytes
+          this array is <4*length> bytes.
 
     :Notes:
         This payload type was added to the specification in March 2012.
@@ -242,8 +244,8 @@ So we ended up with this:
        TAG_String("name"): Bananrama
     }
 
-For a slightly longer test, download http://www.minecraft.net/docs/bigtest.nbt
-You should end up with this:
+For a slightly longer test, download
+http://www.minecraft.net/docs/bigtest.nbt. You should end up with this:
 
 ::
 

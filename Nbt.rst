@@ -62,7 +62,7 @@ Handle the NBT (Named Binary Tag) data format
 
     ``id = 1``
 
-    ``fmt = <Struct object at 0x1031101b8>``
+    ``fmt = <Struct object at 0x1053ff5e0>``
 
 **class nbt.nbt.TAG_Short(value=None, name=None, buffer=None)**
 
@@ -72,7 +72,7 @@ Handle the NBT (Named Binary Tag) data format
 
     ``id = 2``
 
-    ``fmt = <Struct object at 0x1031101f0>``
+    ``fmt = <Struct object at 0x1053ff618>``
 
 **class nbt.nbt.TAG_Int(value=None, name=None, buffer=None)**
 
@@ -82,7 +82,7 @@ Handle the NBT (Named Binary Tag) data format
 
     ``id = 3``
 
-    ``fmt = <Struct object at 0x103110228>``
+    ``fmt = <Struct object at 0x1053ff650>``
 
         Struct(">i"), 32-bits integer, big-endian
 
@@ -94,7 +94,7 @@ Handle the NBT (Named Binary Tag) data format
 
     ``id = 4``
 
-    ``fmt = <Struct object at 0x103110260>``
+    ``fmt = <Struct object at 0x1053ff688>``
 
 **class nbt.nbt.TAG_Float(value=None, name=None, buffer=None)**
 
@@ -104,7 +104,7 @@ Handle the NBT (Named Binary Tag) data format
 
     ``id = 5``
 
-    ``fmt = <Struct object at 0x103110298>``
+    ``fmt = <Struct object at 0x1053ff6c0>``
 
 **class nbt.nbt.TAG_Double(value=None, name=None, buffer=None)**
 
@@ -115,7 +115,7 @@ Handle the NBT (Named Binary Tag) data format
 
     ``id = 6``
 
-    ``fmt = <Struct object at 0x1031102d0>``
+    ``fmt = <Struct object at 0x1053ff6f8>``
 
 **class nbt.nbt.TAG_Byte_Array(name=None, buffer=None)**
 
@@ -175,7 +175,7 @@ Handle the NBT (Named Binary Tag) data format
 
     **__setitem__(key, value)**
 
-    **__delitem__(key, value)**
+    **__delitem__(key)**
 
     **insert(key, value)**
 
