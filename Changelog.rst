@@ -1,16 +1,38 @@
-
 Changelog
 *********
 
 NBT currently only uses major and minor releases. Patch versions exist as
 commits in the master trunk, but are not enumerated.
 
-
 NBT Trunk
 =========
 
 Git trunk can be found at https://github.com/twoolie/NBT/tree/master
 
+Known Bugs
+----------
+
+See https://github.com/twoolie/NBT/issues
+
+* It is posible to access the NBT structure of any world folder, including
+  McRegion and Anvil worlds. However, chunk specifics (such as the location of
+  blocks in the NBT structure) are only available for McRegion, not yet for
+  Anvil.
+
+* The name of a variable generally only supports 2-byte Unicode characters
+  (the Basic Multilingual Plane). For Full Unicode support, use Python 3.3 or
+  higher, or compile Python --with-wide-unicode.
+
+NBT 1.4.1 (27 October 2013)
+===========================
+
+New Features since 1.4.0
+------------------------
+
+* Change indentation from tabs to spaces.
+
+NBT 1.4.0 (27 October 2013)
+===========================
 
 New Features since 1.3.0
 ------------------------
@@ -36,10 +58,10 @@ New Features since 1.3.0
 
 * Added RegionFileFormatError exception.
 
-* Allow easy iteration over chunks in a RegionFile: *for chunk in
-  RegionFile(filename)*
+* Allow easy iteration over chunks in a RegionFile: `for chunk in
+  RegionFile(filename)`
 
-* RegionFile.iter_chunks() now silently ignore unreadable chunks.
+* RegionFile.iter_chunks() now silently ignores unreadable chunks.
 
 * Better display of filenames in NBTFile and RegionFiles when initialised with
   a fileobject.
@@ -51,13 +73,12 @@ New Features since 1.3.0
 * Expose more detailed read and write methods in RegionFile: get_blockdata(),
   get_nbt(), get_chunk(), write_blockdata(), write_chunk().
 
-
 Bug Fixes since 1.3.0
 ---------------------
 
 * generate_heightmap now ignores non-solid blocks (such as tall grass).
 
-* Fix behavior of *__delitem__* in TAG_list and TAG_Compound.
+* Fix behavior of `__delitem__` in TAG_list and TAG_Compound.
 
 * Fix infinite loop while writing a chunk changing the way in which free space
   is searched in the region file.
@@ -73,8 +94,9 @@ Bug Fixes since 1.3.0
 
 * Allow trailing slash in world folder in example scripts
 
-* Replace all *import ** with specific imports.
+* Replace all `import \*` with specific imports.
 
+* Support for (empty) TAG_Lists with TAG_End objects.
 
 Changes in Auxiliary Scripts since 1.3.0
 ----------------------------------------
@@ -90,14 +112,13 @@ Changes in Auxiliary Scripts since 1.3.0
 
 * Documented automatic code generation and simplified Makefile.
 
-
 Backward Incompatible Changes since 1.3.0
 -----------------------------------------
 
 * WorldFolder is no longer a class, but a factory function that returns (a
   subclass of) a _BaseWorldFolder instance.
 
-* The fileobj parameter in *RegionFile(fileobj)* is no longer closed (similar
+* The fileobj parameter in `RegionFile(fileobj)` is no longer closed (similar
   to the behaviour of e.g. GZipFile). It is the callers responsibility to
   close these files.
 
@@ -111,42 +132,24 @@ Backward Incompatible Changes since 1.3.0
 * init_header(), parse_header() and parse_chunk_headers() in RegionFile are no
   longer public methods.
 
-
 Deprecated features since 1.3.0
 -------------------------------
 
 * Constants in nbt.region moved to module level. They are still available in
   the class for backwards compatibility.
 
-* *nbt.region.RegionFile.header* and *nbt.region.RegionFile.chunk_headers* are
-  deprecated in favour of *nbt.region.RegionFile.metadata*. They are still
+* `nbt.region.RegionFile.header` and `nbt.region.RegionFile.chunk_headers` are
+  deprecated in favour of `nbt.region.RegionFile.metadata`. They are still
   available for backward compatibility.
 
-* Deprecate *RegionFile.get_chunks()* and *RegionFile.get_chunk_coords()* in
-  favour of *RegionFile.get_metadata()*.
+* Deprecate `RegionFile.get_chunks()` and `RegionFile.get_chunk_coords()` in
+  favour of `RegionFile.get_metadata()`.
 
 * RegionFile.get_chunk() method may later be changed to return a Chunk()
   object. Use RegionFile.get_nbt() to retain the current behaviour.
 
-
-Known Bugs
-----------
-
-See https://github.com/twoolie/NBT/issues
-
-* It is posible to access the NBT structure of any world folder, including
-  McRegion and Anvil worlds. However, chunk specifics (such as the location of
-  blocks in the NBT structure) are only available for McRegion, not yet for
-  Anvil.
-
-* The name of a variable generally only supports 2-byte Unicode characters
-  (the Basic Multilingual Plane). For Full Unicode support, use Python 3.3 or
-  higher, or compile Python --with-wide-unicode.
-
-
 NBT 1.3.0 (19 March 2012)
 =========================
-
 
 New Features since 1.2.0
 ------------------------
@@ -161,7 +164,7 @@ New Features since 1.2.0
 
   * TAG_String is now a Sequence
 
-* Improved printing of TAGs (*__str__* and *__repr__*) for easier debugging
+* Improved printing of TAGs (`__str__` and `__repr__`) for easier debugging
 
 * Added examples script for listing mobs, listing chest content, display world
   seed, and counting Biome data
@@ -174,7 +177,6 @@ New Features since 1.2.0
   and iter_nbt in
 
 * Move unit tests and sample file to tests directory
-
 
 Bug Fixes since 1.2.0
 ---------------------
@@ -191,7 +193,6 @@ Bug Fixes since 1.2.0
 
 * Use sysexit error codes instead of syserror codes in example scripts
 
-
 Backward Incompatible Changes since 1.2.0
 -----------------------------------------
 
@@ -207,24 +208,21 @@ Backward Incompatible Changes since 1.2.0
 * Instantiating a WorldFolder now returns either a McRegionWorldfolder or
   AnvilWorldFolder
 
-
 NBT 1.2.0 (7 March 2012)
 ========================
-
 
 New Features since 1.1.0
 ------------------------
 
 * Support for TAG_Int_Array (required for Minecraft Anvil worlds)
 
-* 15x Speed improvement of *BlockArray.__init__* in nbt.chunk
+* 15x Speed improvement of `BlockArray.__init__` in nbt.chunk
 
 * Initial support for world folders: world.py
 
 * Examples can be executed in-place, without installing NBT
 
 * Map example prints entire world (only works for McRegion worlds)
-
 
 Bug Fixes since 1.1.0
 ---------------------
@@ -236,17 +234,14 @@ Bug Fixes since 1.1.0
 
 * TAG_List behave like a Python list (is iterable and has a length)
 
-
 Backward Incompatible Changes since 1.1.0
 -----------------------------------------
 
-* Method *RegionFile.get_chunks()* is deprecated in favour of
-  *RegionFile.get_chunk_coords()*
-
+* Method `RegionFile.get_chunks()` is deprecated in favour of
+  `RegionFile.get_chunk_coords()`
 
 NBT 1.1.0 (23 September 2011)
 =============================
-
 
 New Features since 1.0.0
 ------------------------
@@ -257,7 +252,6 @@ New Features since 1.0.0
 
 * Example scripts for block analysis and level metadata generation
 
-
 Bug Fixes since 1.0.0
 ---------------------
 
@@ -267,12 +261,10 @@ Bug Fixes since 1.0.0
 
 * Unit tests for NBT class
 
-
 Backward Incompatible Changes since 1.0.0
 -----------------------------------------
 
-* Change order of *TAG_Byte_Array.__init__()* parameters
-
+* Change order of `TAG_Byte_Array.__init__()` parameters
 
 NBT 1.0.0 (28 February 2011)
 ============================
@@ -285,13 +277,11 @@ NBT 1.0.0 (28 February 2011)
 
 * Reads and writes GZipped NBT files or uncompressed File objects
 
-
 NBT 0.9.0 (15 December 2010)
 ============================
 
 See
 https://github.com/twoolie/NBT/tree/fe3467fec6d18a6445bc850e9386e1be9e4e1299
-
 
 NBT 0.8.0 (27 November 2010)
 ============================
@@ -299,20 +289,17 @@ NBT 0.8.0 (27 November 2010)
 See
 https://github.com/twoolie/NBT/tree/67e5f0acdad838e4652d68e7342c362d786411a0
 
-
 NBT 0.7.0 (2 November 2010)
 ===========================
 
 See
 https://github.com/twoolie/NBT/tree/8302ab1040fca8aabd4cf0ab1f40105889c24464
 
-
 NBT 0.6.0 (29 October 2010)
 ===========================
 
 See
 https://github.com/twoolie/NBT/tree/0f0cae968f1fc2d5e5f2cabb37f79bb7910ca7e3
-
 
 NBT 0.5.0 (8 August 2010)
 =========================
