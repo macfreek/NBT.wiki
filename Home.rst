@@ -1,20 +1,22 @@
 
-NBT's documentation
+NBT’s documentation
 *******************
 
-NBT is a Named Binary Tag parser based upon the specification by Markus
-Persson.
+NBT is a Named Binary Tag parser based upon the specification by
+Markus Persson.
 
 From the `Named Binary Tag specification
 <wiki/Specification#nbt-specification>`_:
 
 ..
 
-    "NBT (Named Binary Tag) is a tag based binary format designed to carry
-    large amounts of binary data with smaller amounts of additional data."
+   “NBT (Named Binary Tag) is a tag based binary format designed to
+   carry large amounts of binary data with smaller amounts of
+   additional data.”
 
-This project also contains helper classes for dealing with Regions, Chunks and
-World folders in Minecraft, the main use case for the NBT format.
+This project also contains helper classes for dealing with Regions,
+Chunks and World folders in Minecraft, the main use case for the NBT
+format.
 
 
 ``nbt`` Package
@@ -32,10 +34,11 @@ Modules
 Constants
 ---------
 
-``nbt.VERSION = (1, 3)``
+``nbt.VERSION = (1, 5, 0)``
 
-    NBT version as tuple. The version currently only contains major and minor
-    revision number, but not (yet) patch and build identifiers.
+   NBT version as tuple. Note that the major and minor revision number
+   are  always present, but the patch identifier (the 3rd number) is
+   only used in 1.4.
 
 
 Functions
@@ -43,7 +46,7 @@ Functions
 
 **nbt._get_version()**
 
-    Return the NBT version as string.
+   Return the NBT version as string.
 
 
 Auxiliary Documentation

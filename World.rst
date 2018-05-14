@@ -4,69 +4,75 @@
 ``nbt.world`` Module
 ********************
 
-Handles a Minecraft world save using either the Anvil or McRegion format.
+Handles a Minecraft world save using either the Anvil or McRegion
+format.
 
 **exception nbt.world.UnknownWorldFormat(msg='')**
 
-    Bases: `exceptions.Exception
-    <http://docs.python.org/3.2/library/exceptions.html#exceptions.Exception>`_
+   Bases: ``Exception``
 
-    Unknown or invalid world folder.
+   Unknown or invalid world folder.
 
-    **__init__(msg='')**
+   **__init__(msg='')**
+
+      Initialize self.  See help(type(self)) for accurate signature.
 
 **class nbt.world.McRegionWorldFolder(world_folder)**
 
-    Bases: ``nbt.world._BaseWorldFolder``
+   Bases: ``nbt.world._BaseWorldFolder``
 
-    Represents a world save using the old McRegion format.
+   Represents a world save using the old McRegion format.
 
-    ``type = 'McRegion'``
+   ``type = 'McRegion'``
 
-    ``extension = 'mcr'``
+   ``extension = 'mcr'``
 
-    ``chunkclass``
+   ``chunkclass``
 
-        alias of ``Chunk``
+      alias of `nbt.chunk.McRegionChunk
+      <Chunk#nbt.chunk.McRegionChunk>`_
 
 **class nbt.world.AnvilWorldFolder(world_folder)**
 
-    Bases: ``nbt.world._BaseWorldFolder``
+   Bases: ``nbt.world._BaseWorldFolder``
 
-    Represents a world save using the new Anvil format.
+   Represents a world save using the new Anvil format.
 
-    ``type = 'Anvil'``
+   ``type = 'Anvil'``
 
-    ``extension = 'mca'``
+   ``extension = 'mca'``
 
-    ``chunkclass``
+   ``chunkclass``
 
-        alias of ``Chunk``
+      alias of `nbt.chunk.Chunk <Chunk#nbt.chunk.Chunk>`_
 
-``nbt.world.WorldFolder = <nbt.world._WorldFolderFactory instance at
-0x105326290>``
+``nbt.world.WorldFolder = <nbt.world._WorldFolderFactory object>``
 
-    Factory instance that returns a AnvilWorldFolder or McRegionWorldFolder
-    instance, or raise a UnknownWorldFormat.
+   Factory instance that returns a AnvilWorldFolder or
+   McRegionWorldFolder instance, or raise a UnknownWorldFormat.
 
-**class nbt.world.BoundingBox(minx=None, maxx=None, miny=None, maxy=None,
-minz=None, maxz=None)**
+**class nbt.world.BoundingBox(minx=None, maxx=None, miny=None,
+maxy=None, minz=None, maxz=None)**
 
-    Bases: ``object``
+   Bases: ``object``
 
-    A bounding box of x,y,z coordinates.
+   A bounding box of x,y,z coordinates.
 
-    **__init__(minx=None, maxx=None, miny=None, maxy=None, minz=None,
-    maxz=None)**
+   **__init__(minx=None, maxx=None, miny=None, maxy=None, minz=None,
+   maxz=None)**
 
-    **expand(x, y, z)**
+      Initialize self.  See help(type(self)) for accurate signature.
 
-        Expands the bounding
+   **expand(x, y, z)**
 
-    **lenx()**
+      Expands the bounding
 
-    **leny()**
+   **lenx()**
 
-    **lenz()**
+   **leny()**
 
-    **__repr__()**
+   **lenz()**
+
+   **__repr__()**
+
+      Return repr(self).
